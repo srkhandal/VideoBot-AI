@@ -1,0 +1,39 @@
+# ---------- UI ----------
+# 1.40+ is needed for st.segmented_control and key= on containers (used in app.py)
+streamlit>=1.40
+
+# ---------- Audio ingestion (YouTube URLs + uploaded files) ----------
+yt-dlp[default]>=2024.8.6
+ffmpeg-python>=0.2.0
+pydub>=0.25.1
+
+# ---------- Local transcription / any language -> English ----------
+# Faster-Whisper runs on CTranslate2 (not PyTorch) and supports task="translate"
+faster-whisper>=1.2.1
+ctranslate2>=4.5
+numpy>=1.26
+# GPU (CUDA 12) libraries, only if you installed them with pip instead of system-wide:
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12==9.*
+
+# ---------- LLM orchestration (LangChain + LCEL + Ollama) ----------
+langchain>=0.3
+langchain-core>=0.3
+langchain-community>=0.3
+langchain-text-splitters>=0.3
+langchain-ollama>=0.2
+# langchain-mistralai>=0.2   # uncomment only if any file still imports ChatMistralAI
+
+# ---------- RAG: ChromaDB + Hugging Face embeddings ----------
+chromadb>=0.5
+langchain-chroma>=0.1.4
+langchain-huggingface>=0.1
+sentence-transformers>=3.0
+transformers>=4.44
+torch>=2.2          # required by sentence-transformers
+
+# ---------- Export (PDF / TXT) ----------
+fpdf2>=2.7.9
+
+# ---------- Config ----------
+python-dotenv>=1.0
